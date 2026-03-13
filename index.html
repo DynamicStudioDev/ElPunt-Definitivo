@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>El Punt — Bar Restaurante</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+:root{--b:#0f0d0a;--w:#c9a96e;--mid:#1a1508;}
+body{background:var(--b);color:var(--w);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+
+/* TOP TICKER */
+.top-ticker{background:var(--b);border-bottom:1px solid rgba(201,169,110,.2);overflow:hidden;white-space:nowrap;position:relative;z-index:101;line-height:0;}
+.top-ticker-inner{display:inline-flex;align-items:center;animation:tick 30s linear infinite;}
+.top-ticker-logo{height:33px;padding:4px 20px;display:inline-block;vertical-align:middle;filter:brightness(0) invert(1) sepia(1) saturate(2) hue-rotate(5deg);}
+.top-ticker-text{font-family:'Bebas Neue',sans-serif;font-size:.75rem;letter-spacing:.25em;color:rgba(201,169,110,.55);padding:0 8px;vertical-align:middle;}
+.top-ticker-dot{font-family:'Bebas Neue',sans-serif;font-size:.65rem;color:rgba(201,169,110,.3);padding:0 12px;vertical-align:middle;}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* NAV */
+nav{position:fixed;top:34px;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:flex-end;padding:20px 36px;transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .5s;}
+nav.hidden{transform:translateY(-120%);opacity:0;}
+
+/* HAMBURGER BUTTON */
+.nav-burger{width:44px;height:44px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:6px;cursor:pointer;background:none;border:none;padding:8px;z-index:200;position:relative;}
+.nav-burger span{display:block;height:1.5px;background:var(--w);transition:all .4s cubic-bezier(.16,1,.3,1);mix-blend-mode:difference;}
+.nav-burger span:nth-child(1){width:28px;}
+.nav-burger span:nth-child(2){width:20px;}
+.nav-burger span:nth-child(3){width:28px;}
+.nav-burger.open span:nth-child(1){width:24px;transform:translateY(7.5px) rotate(45deg);}
+.nav-burger.open span:nth-child(2){opacity:0;transform:translateX(10px);}
+.nav-burger.open span:nth-child(3){width:24px;transform:translateY(-7.5px) rotate(-45deg);}
+
+/* FULLSCREEN MENU OVERLAY */
+.nav-overlay{position:fixed;inset:0;z-index:150;background:var(--b);display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .5s cubic-bezier(.16,1,.3,1);}
+.nav-overlay.open{opacity:1;pointer-events:all;}
+.nav-overlay ul{list-style:none;text-align:center;display:flex;flex-direction:column;gap:8px;}
+.nav-overlay ul li{overflow:hidden;}
+.nav-overlay ul li a{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,10vw,8rem);color:var(--w);text-decoration:none;letter-spacing:.06em;line-height:1;display:block;transform:translateY(100%);transition:transform .6s cubic-bezier(.16,1,.3,1), color .3s;opacity:.85;}
+.nav-overlay.open ul li:nth-child(1) a{transform:translateY(0);transition-delay:.05s;}
+.nav-overlay.open ul li:nth-child(2) a{transform:translateY(0);transition-delay:.12s;}
+.nav-overlay.open ul li:nth-child(3) a{transform:translateY(0);transition-delay:.19s;}
+.nav-overlay.open ul li:nth-child(4) a{transform:translateY(0);transition-delay:.26s;}
+.nav-overlay ul li a:hover{color:rgba(201,169,110,.4);}
+.nav-overlay-footer{margin-top:60px;font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:rgba(201,169,110,.3);}
+
+/* hide old inline links */
+.nav-links{display:none;}
+
+/* HERO */
+.hero{height:100vh;background:var(--b);display:flex;align-items:flex-end;position:relative;overflow:hidden;}
+.hero-bg-photo{position:absolute;inset:0;background:url('img/exterior2.jpg') center/cover no-repeat;opacity:1;filter:blur(2px);transform:scale(1.03);z-index:0;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top, rgba(15,13,10,.92) 0%, rgba(15,13,10,.55) 50%, rgba(15,13,10,.25) 100%);z-index:1;}
+.hero-left{display:flex;flex-direction:column;justify-content:flex-end;padding:60px;position:relative;z-index:2;max-width:700px;}
+.hero-tag{font-size:.6rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(201,169,110,.45);margin-bottom:20px;}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(7rem,16vw,18rem);line-height:.82;letter-spacing:-.02em;color:var(--w);}
+.hero-title span{display:block;color:rgba(201,169,110,0.18);-webkit-text-stroke:2px rgba(201,169,110,.65);}
+.hero-sub{font-family:'DM Serif Display',serif;font-style:italic;font-size:1.1rem;color:rgba(201,169,110,.78);margin-top:28px;max-width:320px;line-height:1.6;}
+.hero-cta{margin-top:40px;}
+.cta-btn{display:inline-block;padding:16px 44px;background:var(--w);color:var(--b);font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;text-decoration:none;font-weight:500;transition:all .4s;}
+.cta-btn:hover{background:transparent;color:var(--w);outline:1px solid var(--w);}
+
+
+
+/* ABOUT */
+.about{background:var(--b);color:var(--w);display:grid;grid-template-columns:1fr 1fr;min-height:90vh;border-top:1px solid rgba(201,169,110,.15);border-bottom:1px solid rgba(201,169,110,.15);}
+.about-img-wrap{position:relative;overflow:hidden;}
+.about-img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15);display:block;}
+.about-content{padding:80px 70px;display:flex;flex-direction:column;justify-content:center;}
+.about-label{font-size:.58rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(201,169,110,.55);margin-bottom:20px;}
+.about-title{font-family:'DM Serif Display',serif;font-size:clamp(3rem,5.5vw,5rem);line-height:1.02;margin-bottom:32px;color:var(--w);}
+.about-title em{font-style:italic;color:var(--w);}
+.about-body{font-size:.95rem;line-height:1.85;color:rgba(201,169,110,.72);max-width:420px;margin-bottom:40px;}
+.btn-dark{display:inline-block;padding:15px 40px;border:1px solid var(--w);color:var(--w);text-decoration:none;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;transition:all .4s;width:fit-content;}
+.btn-dark:hover{background:var(--w);color:var(--b);}
+
+/* KITCHEN SECTION */
+.video-sec{background:var(--b);padding:0;}
+.video-wrap{position:relative;width:100%;height:100vh;overflow:hidden;}
+.video-bg{position:absolute;inset:0;background-size:cover;background-position:center 40%;background-repeat:no-repeat;}
+.video-bg-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.video-overlay{position:absolute;inset:0;z-index:2;background:linear-gradient(to bottom,rgba(15,13,10,0.35) 0%,rgba(15,13,10,0.65) 45%,rgba(15,13,10,0.85) 100%);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}
+.video-text{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;}
+.video-eyebrow{font-size:.6rem;letter-spacing:.5em;text-transform:uppercase;color:rgba(201,169,110,.7);margin-bottom:22px;}
+.video-heading{font-family:'Bebas Neue',sans-serif;font-size:clamp(5rem,15vw,15rem);line-height:.82;color:var(--w);margin-bottom:30px;}
+.video-heading em{font-style:italic;font-family:'DM Serif Display',serif;color:rgba(201,169,110,.85);font-size:.7em;}
+.video-body{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(201,169,110,.75);line-height:2;margin-bottom:44px;}
+.video-cta{display:inline-block;padding:16px 52px;background:var(--w);color:var(--b);font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;font-weight:500;transition:all .4s;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.video-cta:hover{background:transparent;color:var(--w);outline:1px solid var(--w);}
+
+/* MENU */
+.menu-sec{background:var(--b);color:var(--w);padding:120px 60px;}
+.menu-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:70px;border-bottom:1px solid rgba(201,169,110,.2);padding-bottom:40px;gap:60px;}
+.menu-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,9vw,10rem);line-height:.85;flex-shrink:0;}
+.menu-title span{display:block;color:rgba(201,169,110,0.15);-webkit-text-stroke:2.5px rgba(201,169,110,.5);}
+.menu-tabs{display:flex;gap:2px;align-self:flex-end;flex-wrap:wrap;justify-content:flex-end;max-width:60%;}
+.mtab{padding:10px 26px;background:transparent;border:1px solid rgba(201,169,110,.25);color:rgba(201,169,110,.5);font-family:'DM Sans',sans-serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.mtab:hover,.mtab.active{background:var(--w);border-color:var(--w);color:var(--b);}
+.menu-list{display:grid;gap:0;}
+.mitem{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:28px 0;border-bottom:1px solid rgba(201,169,110,.1);transition:all .3s;cursor:default;}
+.mitem:hover{padding-left:16px;}
+.mitem-num{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:rgba(201,169,110,.35);min-width:32px;}
+.mitem-name{font-family:'DM Serif Display',serif;font-size:1.25rem;margin-bottom:4px;color:var(--w);}
+.mitem-desc{font-size:.75rem;color:rgba(201,169,110,.6);}
+.mitem-price{font-family:'DM Serif Display',serif;font-size:1.4rem;white-space:nowrap;color:var(--w);}
+
+/* ESPECIALIDADES */
+.especiales-sec{background:var(--b);color:var(--w);padding:100px 60px;}
+.especiales-intro{margin-bottom:70px;}
+.especiales-label{font-size:.58rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(201,169,110,.35);margin-bottom:14px;display:block;}
+.especiales-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,9vw,9rem);line-height:.88;color:var(--w);}
+.especiales-title em{font-family:'DM Serif Display',serif;font-style:italic;color:rgba(201,169,110,.35);}
+.especiales-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;}
+.espec-card{background:var(--mid);overflow:hidden;}
+.espec-img-wrap{overflow:hidden;aspect-ratio:3/4;background:#120e05;}
+.espec-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.16,1,.3,1);filter:brightness(.9);}
+.espec-card:hover .espec-img-wrap img{transform:scale(1.05);filter:brightness(1);}
+.espec-info{padding:18px 20px 22px;}
+.espec-name{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--w);line-height:1.3;}
+.espec-price{font-size:.68rem;letter-spacing:.15em;color:rgba(201,169,110,.45);}
+
+/* GALLERY */
+.gallery{background:var(--b);display:grid;grid-template-columns:2fr 1fr;grid-template-rows:50vh 50vh;}
+.gcell{overflow:hidden;position:relative;}
+.gcell:first-child{grid-row:1/3;}
+.gcell img{width:100%;height:100%;object-fit:cover;filter:grayscale(.25) brightness(.8);transition:all .7s;display:block;}
+.gcell:hover img{filter:grayscale(0) brightness(.95);transform:scale(1.04);}
+.gcell-label{position:absolute;bottom:24px;left:28px;font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.12em;color:var(--w);text-shadow:0 2px 20px rgba(0,0,0,.9);z-index:3;transition:transform .4s;}
+.gcell:hover .gcell-label{transform:translateY(-4px);}
+.gcell-num{position:absolute;top:20px;right:24px;font-size:.55rem;letter-spacing:.3em;color:rgba(201,169,110,.65);text-transform:uppercase;z-index:3;}
+
+/* COMBINED */
+.combined-sec{background:var(--b);color:var(--w);padding:100px 60px;position:relative;overflow:hidden;z-index:3;}
+.combined-video-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.30;z-index:0;}.combined-video-overlay{position:absolute;inset:0;background:rgba(15,13,10,.68);z-index:1;}
+.combined-video-wm{position:absolute;bottom:0;right:0;width:180px;height:70px;background:linear-gradient(to top left, rgba(15,13,10,.95) 30%, transparent 100%);z-index:2;}
+.combined-inner{position:relative;z-index:2;}
+.combined-inner{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 1px 1fr;gap:80px;align-items:start;}
+.combined-divider{background:rgba(201,169,110,.1);align-self:stretch;}
+.combined-label{font-size:.58rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(201,169,110,.45);margin-bottom:12px;}
+.combined-title-wrap{margin-bottom:40px;line-height:.88;}
+.combined-big{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,7vw,8rem);display:inline;color:var(--w);}
+.combined-big.ghost{color:rgba(201,169,110,0.18);-webkit-text-stroke:2px rgba(201,169,110,.5);}
+.combined-hours .hrow{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid rgba(201,169,110,.1);gap:16px;flex-wrap:nowrap;}
+.combined-hours .hrow:first-child{border-top:1px solid rgba(201,169,110,.1);}
+.combined-hours .hrow-day{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(201,169,110,.55);}
+.combined-hours .hrow-time{font-family:'DM Serif Display',serif;font-size:1.1rem;white-space:nowrap;}
+.combined-hours .hrow-time.closed{font-family:'DM Sans',sans-serif;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(201,169,110,.3);}
+.form{display:flex;flex-direction:column;gap:2px;margin-top:20px;}
+.fg{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;}
+.fg label{font-size:.55rem;letter-spacing:.35em;text-transform:uppercase;color:rgba(201,169,110,.6);}
+.fg input,.fg textarea,.fg select{background:rgba(201,169,110,.04);border:none;border-bottom:1px solid rgba(201,169,110,.3);color:var(--w);padding:14px 0;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .3s;resize:none;}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-bottom-color:var(--w);}
+.fg select option{background:var(--mid);}
+.fg textarea{height:100px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.submit-btn{background:var(--w);color:var(--b);border:none;padding:18px 50px;font-family:'DM Sans',sans-serif;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;font-weight:500;cursor:pointer;transition:all .4s;margin-top:10px;width:100%;}
+.submit-btn:hover{background:transparent;color:var(--w);outline:1px solid var(--w);}
+
+/* ENCUÉNTRANOS */
+.encuentranos-sec{background:var(--b);color:var(--w);padding:100px 60px;}
+.encuentranos-inner{max-width:1200px;margin:0 auto;}
+.encuentranos-header{text-align:center;margin-bottom:70px;}
+.encuentranos-label{font-size:.58rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(201,169,110,.35);margin-bottom:18px;display:block;}
+.encuentranos-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,8vw,8rem);line-height:.9;color:var(--w);}
+.encuentranos-title em{font-family:'DM Serif Display',serif;font-style:italic;color:rgba(201,169,110,.35);margin-left:18px;}
+.encuentranos-body{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start;}
+.encuentranos-info{display:flex;flex-direction:column;gap:0;}
+.einfo-block{display:flex;gap:18px;align-items:flex-start;padding:28px 0;border-bottom:1px solid rgba(201,169,110,.08);}
+.einfo-block:last-child{border-bottom:none;}
+.einfo-ico{font-size:1.2rem;margin-top:2px;flex-shrink:0;}
+.einfo-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.1em;color:var(--w);margin-bottom:8px;}
+.einfo-text{font-size:.78rem;line-height:1.8;color:rgba(201,169,110,.55);}
+.einfo-text.closed{color:rgba(201,169,110,.3);font-style:italic;}
+.einfo-link{font-size:.72rem;color:rgba(201,169,110,.6);text-decoration:none;letter-spacing:.05em;transition:color .3s;display:inline-block;margin-top:8px;}
+.einfo-link:hover{color:var(--w);}
+.encuentranos-map{height:420px;overflow:hidden;border:1px solid rgba(201,169,110,.25);outline:4px solid rgba(201,169,110,.06);box-shadow:0 0 0 1px rgba(201,169,110,.08), 0 20px 60px rgba(0,0,0,.5);}
+.encuentranos-map iframe{width:100%;height:100%;display:block;filter:grayscale(.3) invert(.85) contrast(1.1) hue-rotate(180deg);}
+.combined-video-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.30;z-index:0;}
+
+@media(max-width:900px){
+  .encuentranos-sec{padding:70px 24px;}
+  .encuentranos-body{grid-template-columns:1fr;gap:40px;}
+  .encuentranos-map{height:280px;}
+}
+
+/* FOOTER */
+footer{background:var(--mid);padding:40px 60px;border-top:1px solid rgba(201,169,110,.06);display:flex;flex-direction:column;gap:24px;}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.12em;color:var(--w);}
+.footer-copy{font-size:.6rem;color:rgba(201,169,110,.45);letter-spacing:.1em;}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.footer-legal{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.footer-legal a{font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(201,169,110,.35);text-decoration:none;transition:color .3s;}
+.footer-legal a:hover{color:var(--w);}
+.footer-legal span{color:rgba(201,169,110,.2);font-size:.55rem;}
+.footer-soc{display:flex;gap:12px;}
+.fsoc{width:36px;height:36px;border:1px solid rgba(201,169,110,.15);display:flex;align-items:center;justify-content:center;color:rgba(201,169,110,.4);text-decoration:none;font-size:.65rem;font-weight:500;transition:all .3s;letter-spacing:0;}
+.fsoc:hover{border-color:var(--w);color:var(--w);}
+
+/* COOKIE BANNER */
+.cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:2000;background:rgba(15,13,10,.97);border-top:1px solid rgba(201,169,110,.1);padding:20px 40px;transform:translateY(100%);transition:transform .5s cubic-bezier(.16,1,.3,1);}
+.cookie-banner.show{transform:translateY(0);}
+.cookie-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;}
+.cookie-title{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--w);margin-bottom:4px;}
+.cookie-desc{font-size:.72rem;color:rgba(201,169,110,.55);line-height:1.6;max-width:600px;}
+.cookie-desc a{color:rgba(201,169,110,.75);text-decoration:underline;}
+.cookie-btns{display:flex;gap:8px;flex-shrink:0;}
+.cookie-btn{padding:11px 28px;font-family:'DM Sans',sans-serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;border:none;cursor:pointer;transition:all .3s;}
+.cookie-btn--accept{background:var(--w);color:var(--b);}
+.cookie-btn--accept:hover{background:rgba(201,169,110,.85);}
+.cookie-btn--reject{background:transparent;color:rgba(201,169,110,.5);border:1px solid rgba(201,169,110,.2);}
+.cookie-btn--reject:hover{border-color:rgba(201,169,110,.5);color:var(--w);}
+
+/* LEGAL MODAL */
+.legal-overlay{position:fixed;inset:0;z-index:3000;background:rgba(15,13,10,.92);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s;padding:20px;}
+.legal-overlay.open{opacity:1;pointer-events:all;}
+.legal-box{background:var(--mid);color:var(--w);max-width:720px;width:100%;max-height:85vh;overflow-y:auto;position:relative;transform:translateY(30px);transition:transform .4s cubic-bezier(.16,1,.3,1);border:1px solid rgba(201,169,110,.2);}
+.legal-overlay.open .legal-box{transform:translateY(0);}
+.legal-close{position:absolute;top:20px;right:20px;background:var(--w);color:var(--b);border:none;width:36px;height:36px;cursor:pointer;font-size:.9rem;z-index:2;}
+.legal-content{padding:52px 48px 48px;}
+.legal-content h2{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;margin-bottom:8px;letter-spacing:.05em;color:var(--w);}
+.legal-content h3{font-family:'DM Serif Display',serif;font-size:1.1rem;margin:28px 0 8px;color:var(--w);}
+.legal-content p{font-size:.85rem;line-height:1.85;color:rgba(201,169,110,.7);margin-bottom:12px;}
+.legal-content ul{padding-left:20px;margin-bottom:12px;}
+.legal-content ul li{font-size:.85rem;line-height:1.85;color:rgba(201,169,110,.7);margin-bottom:4px;}
+.legal-eyebrow{font-size:.55rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(201,169,110,.4);margin-bottom:16px;display:block;}
+
+@media(max-width:900px){
+  footer{padding:40px 24px;}
+  .footer-bottom{flex-direction:column;align-items:flex-start;}
+  .cookie-banner{padding:20px 24px;}
+  .cookie-inner{flex-direction:column;align-items:flex-start;gap:16px;}
+  .legal-content{padding:48px 24px 36px;}
+}
+
+/* POPUP */
+.popup-overlay{position:fixed;inset:0;z-index:1000;background:rgba(15,13,10,0.92);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s;padding:20px;}
+.popup-overlay.open{opacity:1;pointer-events:all;}
+.popup-box{background:var(--mid);color:var(--w);max-width:950px;width:100%;position:relative;transform:translateY(40px) scale(0.97);transition:transform .5s cubic-bezier(.16,1,.3,1);max-height:90vh;overflow-y:auto;box-shadow:0 80px 160px rgba(0,0,0,.9);border:1px solid rgba(201,169,110,.15);}
+.popup-overlay.open .popup-box{transform:translateY(0) scale(1);}
+.popup-close{position:absolute;top:20px;right:24px;z-index:2;background:var(--w);color:var(--b);border:none;width:36px;height:36px;font-size:.9rem;cursor:pointer;}
+.popup-inner{display:grid;grid-template-columns:1fr 1fr;}
+.popup-img-wrap{min-height:400px;overflow:hidden;background:var(--b);}
+.popup-img{width:100%;height:100%;object-fit:cover;object-position:center top;transform:scale(0.78);display:block;}
+.popup-content{padding:48px 44px;display:flex;flex-direction:column;justify-content:center;}
+.popup-eyebrow{font-size:.55rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(201,169,110,.55);margin-bottom:12px;}
+.popup-title{font-family:'Bebas Neue',sans-serif;font-size:3rem;line-height:1;margin-bottom:18px;color:var(--w);}
+.popup-desc{font-size:.82rem;line-height:1.85;color:rgba(201,169,110,.7);margin-bottom:28px;}
+.popup-divider{width:40px;height:1px;background:rgba(201,169,110,.3);margin-bottom:24px;}
+.popup-ing-title{font-size:.55rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(201,169,110,.6);margin-bottom:16px;font-weight:600;}
+.popup-ing-list{list-style:none;}
+.popup-ing-list li{display:flex;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid rgba(201,169,110,.1);transition:padding-left .3s;}
+.popup-ing-list li:hover{padding-left:6px;}
+.ing-num{font-family:'Bebas Neue',sans-serif;font-size:.85rem;color:rgba(201,169,110,.4);min-width:24px;}
+.ing-name{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--w);}
+
+/* SECTION TRANSITIONS */
+.sec-divider{display:none;}
+.about{position:relative;z-index:2;overflow:hidden;}
+.video-sec{position:relative;z-index:3;}
+.menu-sec{position:relative;z-index:4;}
+.gallery{position:relative;z-index:2;overflow:hidden;}
+
+
+/* REVEAL — JS drives opacity/transform directly, no CSS transition */
+.reveal{opacity:0;}
+.reveal-up   {transform:translateY(52px);}
+.reveal-left {transform:translateX(-80px);}
+.reveal-right{transform:translateX(80px);}
+.reveal-scale{transform:scale(.93);}
+.reveal-fade {transform:none;}
+.delay-1,.delay-2,.delay-3,.delay-4,.delay-5{} /* delays handled in JS */
+
+/* IMAGE PARALLAX */
+.parallax-img{will-change:transform;}
+
+/* HERO text entrance */
+.hero-tag  {opacity:0;transform:translateY(20px);animation:heroIn .9s .3s cubic-bezier(.16,1,.3,1) forwards;}
+.hero-title{opacity:0;transform:translateY(36px);animation:heroIn 1s .5s cubic-bezier(.16,1,.3,1) forwards;}
+.hero-sub  {opacity:0;transform:translateY(24px);animation:heroIn .9s .75s cubic-bezier(.16,1,.3,1) forwards;}
+.hero-cta  {opacity:0;transform:translateY(20px);animation:heroIn .9s .95s cubic-bezier(.16,1,.3,1) forwards;}
+@keyframes heroIn{to{opacity:1;transform:none;}}
+
+/* HERO image ken burns */
+.hero-photo{animation:kenBurns 12s ease-in-out infinite alternate;}
+@keyframes kenBurns{from{transform:scale(1.06) translateX(0)}to{transform:scale(1) translateX(-1%)}}
+
+/* LINE WIPE for labels */
+.wipe-line{display:inline-block;position:relative;overflow:hidden;}
+.wipe-line::after{content:'';position:absolute;left:-2px;top:0;bottom:0;width:0;background:currentColor;opacity:.08;transition:width 1s .3s cubic-bezier(.16,1,.3,1);}
+.reveal.visible .wipe-line::after{width:calc(100% + 4px);}
+
+/* COUNTER LINES in menu items */
+.mitem{--progress:0;}
+.mitem::after{content:'';position:absolute;left:0;bottom:0;height:1px;width:calc(var(--progress)*100%);background:rgba(15,13,10,.25);transition:width .6s cubic-bezier(.16,1,.3,1);}
+
+/* GALLERY cells — JS driven */
+.gcell{opacity:0;transform:translateX(-60px);overflow:hidden;}
+.gcell:nth-child(1){--delay:0;}
+.gcell:nth-child(2){--delay:0.18;}
+.gcell:nth-child(3){--delay:0.36;}
+
+/* HROW — visible always, animation handled by parent reveal */
+.hrow{opacity:1;transform:none;}
+
+@media(max-width:900px){
+  .especiales-sec{padding:70px 24px;}
+  .especiales-grid{grid-template-columns:1fr 1fr;gap:3px;}
+  nav{padding:20px 24px;mix-blend-mode:normal;background:rgba(15,13,10,.95);top:34px;}
+  .nav-links{gap:20px;}
+  .hero{grid-template-columns:1fr;grid-template-rows:100vh;}
+  .hero-right{display:none;}
+  .hero-left{padding:100px 24px 60px;justify-content:center;}
+  .about{grid-template-columns:1fr;}
+  .about-content{padding:50px 24px;}
+  .menu-sec{padding:80px 24px;}
+  .menu-header{flex-direction:column;align-items:flex-start;gap:30px;}
+  .gallery{grid-template-columns:1fr;grid-template-rows:auto;}
+  .gcell:first-child{grid-row:auto;height:60vw;}
+  .gcell{height:50vw;}
+  .combined-sec{padding:80px 24px;}
+  .combined-inner{grid-template-columns:1fr;gap:60px;}
+  .combined-divider{display:none;}
+  footer{flex-direction:column;gap:20px;text-align:center;padding:40px 24px;}
+  .popup-inner{grid-template-columns:1fr;}
+  .popup-img-wrap{min-height:220px;}
+  .popup-content{padding:32px 24px;}
+}
+</style>
+</head>
+<body>
+
+<div class="top-ticker"><div class="top-ticker-inner" id="topTicker"></div></div>
+
+<nav>
+  <button class="nav-burger" id="navBurger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- FULLSCREEN NAV OVERLAY -->
+<div class="nav-overlay" id="navOverlay">
+  <ul>
+    <li><a href="#nosotros" class="nav-link-item">Nosotros</a></li>
+    <li><a href="#carta" class="nav-link-item">Carta</a></li>
+    <li><a href="#horarios" class="nav-link-item">Horarios</a></li>
+    <li><a href="#contacto" class="nav-link-item">Reservas</a></li>
+  </ul>
+  <p class="nav-overlay-footer">Bar · Restaurante · Esparreguera</p>
+</div>
+
+<section class="hero">
+  <div class="hero-bg-photo"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-left">
+    <p class="hero-tag">Bar · Restaurante · Esparreguera</p>
+    <h1 class="hero-title">EL<span>PUNT</span></h1>
+    <p class="hero-sub">Donde el barrio se sienta a la mesa. Cocina honesta, ambiente único.</p>
+    <div class="hero-cta"><a href="#carta" class="cta-btn">Ver la carta</a></div>
+  </div>
+</section>
+
+<div class="sec-divider dark"></div>
+
+<section id="nosotros" class="about">
+  <div class="about-img-wrap">
+    <img src="img/interior2.jpg" class="about-img parallax-img" alt="El Punt"/>
+  </div>
+  <div class="about-content">
+    <p class="about-label">Quiénes somos</p>
+    <h2 class="about-title">Un punto de <em>encuentro</em> con sabor propio</h2>
+    <p class="about-body">El Punt nació con una idea sencilla: hacer las cosas bien. Productos frescos, recetas con carácter y un espacio donde te sientas como en casa. Aquí cada plato cuenta una historia.</p>
+    <a href="#contacto" class="btn-dark">Reservar mesa</a>
+  </div>
+</section>
+
+<div class="sec-divider light"></div>
+
+<section class="video-sec">
+  <div class="video-wrap">
+    <video class="video-bg-vid" autoplay muted loop playsinline>
+      <source src="Video/Video_Edit_Pan_Negro_y_Pulled_Pork.mp4" type="video/mp4"/>
+    </video>
+    <div class="video-overlay"></div>
+    <div class="video-text">
+      <p class="video-eyebrow">Nuestra estrella</p>
+      <h2 class="video-heading">BURGER<br><em>"El Punt"</em></h2>
+      <button class="video-cta" onclick="openPopup()">Ver ingredientes</button>
+    </div>
+  </div>
+</section>
+
+<div class="sec-divider light"></div>
+
+<!-- ESPECIALIDADES -->
+<section class="especiales-sec">
+  <div class="especiales-intro reveal reveal-up">
+    <p class="especiales-label">Lo que no te puedes perder</p>
+    <h2 class="especiales-title">NUESTRAS<br><em>ESPECIALIDADES</em></h2>
+  </div>
+  <div class="especiales-grid">
+    <div class="espec-card reveal reveal-up">
+      <div class="espec-img-wrap">
+        <img src="img/bravas.png" alt="Patatas Bravas"/>
+      </div>
+      <div class="espec-info">
+        <div class="espec-name">Patatas Bravas</div>
+      </div>
+    </div>
+    <div class="espec-card reveal reveal-up delay-1">
+      <div class="espec-img-wrap">
+        <img src="img/huevos.png" alt="Huevos Estrellados"/>
+      </div>
+      <div class="espec-info">
+        <div class="espec-name">Huevos Estrellados Jamón Ibérico</div>
+      </div>
+    </div>
+    <div class="espec-card reveal reveal-up delay-2">
+      <div class="espec-img-wrap">
+        <img src="img/bocata.png" alt="Sandwich"/>
+      </div>
+      <div class="espec-info">
+        <div class="espec-name">Sandwich</div>
+      </div>
+    </div>
+    <div class="espec-card reveal reveal-up delay-3">
+      <div class="espec-img-wrap">
+        <img src="img/tapas.png" alt="Tabla El Punt"/>
+      </div>
+      <div class="espec-info">
+        <div class="espec-name">Tabla El Punt</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="horarios" class="combined-sec">
+  <video class="combined-video-bg" autoplay muted loop playsinline>
+    <source src="Video/Patatas_Bravas_Cooking_Video_Generated.mp4" type="video/mp4"/>
+  </video>
+  <div class="combined-video-overlay"></div>
+  <div class="combined-video-wm"></div>
+  <div class="combined-inner">
+    <div class="combined-hours reveal reveal-left">
+      <p class="combined-label">Horarios</p>
+      <div class="combined-title-wrap">
+        <span class="combined-big">HORA</span><span class="combined-big ghost">RIOS</span>
+      </div>
+      <div class="hours-grid">
+        <div class="hrow"><span class="hrow-day">Lunes</span><span class="hrow-time">09:00 — 00:00</span></div>
+        <div class="hrow"><span class="hrow-day">Martes</span><span class="hrow-time closed">Cerrado</span></div>
+        <div class="hrow"><span class="hrow-day">Miércoles</span><span class="hrow-time">09:00 — 00:00</span></div>
+        <div class="hrow"><span class="hrow-day">Jueves</span><span class="hrow-time">09:00 — 00:00</span></div>
+        <div class="hrow"><span class="hrow-day">Viernes</span><span class="hrow-time">09:00 — 00:00</span></div>
+        <div class="hrow"><span class="hrow-day">Sábado</span><span class="hrow-time">09:00 — 00:30</span></div>
+        <div class="hrow"><span class="hrow-day">Domingo</span><span class="hrow-time">09:00 — 00:30</span></div>
+      </div>
+    </div>
+    <div class="combined-divider"></div>
+    <div id="contacto" class="combined-form reveal reveal-right">
+      <p class="combined-label">Reservas</p>
+      <div class="combined-title-wrap">
+        <span class="combined-big">RESER</span><span class="combined-big ghost">VA</span>
+      </div>
+      <form class="form" id="reservaForm" onsubmit="enviarReserva(event);">
+        <div class="frow">
+          <div class="fg"><label for="r-nombre">Nombre</label><input id="r-nombre" type="text" placeholder="Tu nombre" required/></div>
+          <div class="fg"><label for="r-tel">Teléfono</label><input id="r-tel" type="tel" placeholder="Tu teléfono" required/></div>
+        </div>
+        <div class="frow">
+          <div class="fg"><label for="r-fecha">Fecha</label><input id="r-fecha" type="date" required/></div>
+          <div class="fg"><label for="r-hora">Hora</label><input id="r-hora" type="time" required/></div>
+        </div>
+        <div class="fg"><label for="r-personas">Personas</label>
+          <select id="r-personas">
+            <option>1 persona</option><option>2 personas</option><option>3 personas</option>
+            <option>4 personas</option><option>5-8 personas</option><option>Grupo (9+)</option>
+          </select>
+        </div>
+        <div class="fg"><label for="r-nota">Nota</label><textarea id="r-nota" placeholder="Alergias, peticiones especiales..."></textarea></div>
+        <button type="submit" class="submit-btn">Enviar por WhatsApp</button>
+      </form>
+      <div id="reserva-ok" style="display:none;margin-top:24px;padding:20px;border:1px solid rgba(201,169,110,.2);text-align:center;">
+        <p style="font-family:'DM Serif Display',serif;font-size:1.1rem;margin-bottom:8px;">¡Solicitud enviada!</p>
+        <p style="font-size:.72rem;letter-spacing:.1em;color:rgba(201,169,110,.55);">Te contactaremos para confirmar tu reserva.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sec-divider dark"></div>
+
+<section class="encuentranos-sec">
+  <div class="encuentranos-inner">
+    <div class="encuentranos-header reveal reveal-up">
+      <p class="encuentranos-label">+ Ven a visitarnos +</p>
+      <h2 class="encuentranos-title">ENCUÉNTRANOS<em>AQUÍ</em></h2>
+    </div>
+    <div class="encuentranos-body">
+      <div class="encuentranos-info reveal reveal-left">
+        <div class="einfo-block">
+          <p class="einfo-ico">📍</p>
+          <div>
+            <p class="einfo-title">Dirección</p>
+            <p class="einfo-text">Carrer Font del Vidal, 24<br>08292 Esparreguera, Barcelona<br>España</p>
+            <a class="einfo-link" href="https://maps.google.com/?q=Carrer+Font+del+Vidal+24+Esparreguera" target="_blank">▶ Abrir en Google Maps</a>
+          </div>
+        </div>
+        <div class="einfo-block">
+          <p class="einfo-ico">🕐</p>
+          <div>
+            <p class="einfo-title">Horario</p>
+            <p class="einfo-text">Lun · Mié – Vie: 09:00 — 00:00<br>Sáb – Dom: 09:00 — 00:30</p>
+            <p class="einfo-text closed">Martes: Cerrado</p>
+          </div>
+        </div>
+        <div class="einfo-block">
+          <p class="einfo-ico">📞</p>
+          <div>
+            <p class="einfo-title">Contacto</p>
+            <p class="einfo-text">Teléfono: <a class="einfo-link" href="tel:+34937771959">+34 937 77 19 59</a></p>
+            <p class="einfo-text">WhatsApp: <a class="einfo-link" href="https://wa.me/34666497875" target="_blank">+34 666 497 875</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="encuentranos-map reveal reveal-right">
+        <iframe
+          src="https://maps.google.com/maps?q=Bar+El+Punt,+Carrer+Font+del+Vidal+24,+08292+Esparreguera&output=embed&z=17"
+          width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo"><img src="img/logo_transparent.png" alt="El Punt" style="height:52px;filter:brightness(0) invert(1);opacity:.9;"/></div>
+  <p class="footer-copy">© 2026 Bar El Punt · Esparreguera · Tots els drets reservats</p>
+  <div class="footer-bottom">
+    <div class="footer-legal">
+      <a href="#" onclick="openLegal('privacidad');return false;">Política de Privacidad</a>
+      <span>·</span>
+      <a href="#" onclick="openLegal('cookies');return false;">Política de Cookies</a>
+      <span>·</span>
+      <a href="#" onclick="openLegal('aviso');return false;">Aviso Legal</a>
+    </div>
+    <div class="footer-soc">
+      <a href="#" class="fsoc">IG</a>
+      <a href="#" class="fsoc">FB</a>
+      <a href="#" class="fsoc">WA</a>
+    </div>
+  </div>
+</footer>
+
+<!-- COOKIE BANNER -->
+<div id="cookieBanner" class="cookie-banner">
+  <div class="cookie-inner">
+    <div class="cookie-text">
+      <p class="cookie-title">Usamos cookies 🍪</p>
+      <p class="cookie-desc">Utilizamos cookies propias para el funcionamiento de la web. Al continuar navegando aceptas su uso. <a href="#" onclick="openLegal('cookies');return false;">Más información</a></p>
+    </div>
+    <div class="cookie-btns">
+      <button class="cookie-btn cookie-btn--accept" onclick="acceptCookies()">Aceptar</button>
+      <button class="cookie-btn cookie-btn--reject" onclick="rejectCookies()">Rechazar</button>
+    </div>
+  </div>
+</div>
+
+<!-- LEGAL MODAL -->
+<div id="legalModal" class="legal-overlay" onclick="closeLegal()">
+  <div class="legal-box" onclick="event.stopPropagation()">
+    <button class="legal-close" onclick="closeLegal()">✕</button>
+    <div id="legalContent" class="legal-content"></div>
+  </div>
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup-overlay" onclick="closePopup()">
+  <div class="popup-box" onclick="event.stopPropagation()">
+    <button class="popup-close" onclick="closePopup()">✕</button>
+    <div class="popup-inner">
+      <div class="popup-img-wrap">
+        <img src="img/burger.png" class="popup-img" alt="Black Punt Burger"/>
+      </div>
+      <div class="popup-content">
+        <p class="popup-eyebrow">Nuestra estrella</p>
+        <h3 class="popup-title">Hamburguesa<br><span style="color:#c9a96e;font-style:italic;">"El Punt"</span></h3>
+        <p class="popup-desc">Una burger que nació para destacar. Pan negro de tinta de sepia que enmarca capas de sabor pensadas al milímetro: carne jugosa, pulled pork desmenuzado, queso fundido al momento y nuestra salsa BBQ de la casa.</p>
+        <div class="popup-divider"></div>
+        <p class="popup-ing-title">Ingredientes</p>
+        <ul class="popup-ing-list">
+          <li><span class="ing-num">01</span><span class="ing-name">Carne</span></li>
+          <li><span class="ing-num">02</span><span class="ing-name">Pulled Pork</span></li>
+          <li><span class="ing-num">03</span><span class="ing-name">Cebolla Caramelizada</span></li>
+          <li><span class="ing-num">04</span><span class="ing-name">Salsa BBQ</span></li>
+          <li><span class="ing-num">05</span><span class="ing-name">Pan Negro</span></li>
+          <li><span class="ing-num">06</span><span class="ing-name">Queso</span></li>
+          <li><span class="ing-num">07</span><span class="ing-name">Bacon</span></li>
+          <li><span class="ing-num">08</span><span class="ing-name">Tomate y Ensalada</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── COOKIES ──────────────────────────────────────────────────
+var cookieBanner = document.getElementById('cookieBanner');
+if(!localStorage.getItem('cookieConsent')){
+  setTimeout(function(){ cookieBanner.classList.add('show'); }, 1200);
+}
+function acceptCookies(){
+  localStorage.setItem('cookieConsent','accepted');
+  cookieBanner.classList.remove('show');
+}
+function rejectCookies(){
+  localStorage.setItem('cookieConsent','rejected');
+  cookieBanner.classList.remove('show');
+}
+
+// ── LEGAL MODALS ─────────────────────────────────────────────
+var legalTexts = {
+  privacidad: {
+    title: 'Política de Privacidad',
+    content: `
+      <span class="legal-eyebrow">Bar El Punt · Esparreguera</span>
+      <h2>Política de Privacidad</h2>
+      <p>En cumplimiento del Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD), te informamos sobre el tratamiento de tus datos personales.</p>
+      <h3>Responsable del tratamiento</h3>
+      <p><strong>Bar El Punt</strong><br>Carrer Font del Vidal, 24 · 08292 Esparreguera<br>Teléfono: +34 937 77 19 59</p>
+      <h3>Finalidad del tratamiento</h3>
+      <p>Los datos que nos facilitas a través del formulario de reservas se utilizan exclusivamente para gestionar tu reserva y contactar contigo en relación a la misma. No se utilizarán para ninguna otra finalidad sin tu consentimiento.</p>
+      <h3>Base jurídica</h3>
+      <p>El tratamiento se basa en tu consentimiento expreso al enviar el formulario de contacto o reserva.</p>
+      <h3>Conservación de los datos</h3>
+      <p>Tus datos se conservarán únicamente durante el tiempo necesario para gestionar tu reserva y, en su caso, durante los plazos legalmente exigidos.</p>
+      <h3>Tus derechos</h3>
+      <p>Tienes derecho a acceder, rectificar, suprimir, limitar, oponerte al tratamiento y a la portabilidad de tus datos. Puedes ejercerlos contactando con nosotros a través del teléfono o dirección indicados.</p>
+      <h3>Destinatarios</h3>
+      <p>No cedemos tus datos a terceros salvo obligación legal. Las comunicaciones de reservas se realizan mediante WhatsApp (Meta Platforms), sujeto a su propia política de privacidad.</p>
+    `
+  },
+  cookies: {
+    title: 'Política de Cookies',
+    content: `
+      <span class="legal-eyebrow">Bar El Punt · Esparreguera</span>
+      <h2>Política de Cookies</h2>
+      <p>Esta web utiliza cookies propias de carácter técnico necesarias para su funcionamiento. No utilizamos cookies de seguimiento, analíticas ni publicitarias de terceros.</p>
+      <h3>¿Qué son las cookies?</h3>
+      <p>Las cookies son pequeños archivos de texto que se almacenan en tu navegador cuando visitas una web. Permiten que la página recuerde tus preferencias y mejoren tu experiencia.</p>
+      <h3>Cookies que utilizamos</h3>
+      <ul>
+        <li><strong>cookieConsent</strong> — Guarda tu preferencia de aceptación de cookies. Duración: 1 año.</li>
+      </ul>
+      <h3>Cómo desactivar las cookies</h3>
+      <p>Puedes configurar tu navegador para rechazar o eliminar cookies. Ten en cuenta que esto puede afectar al funcionamiento de algunas partes de la web.</p>
+      <ul>
+        <li>Chrome: Configuración → Privacidad → Cookies</li>
+        <li>Firefox: Opciones → Privacidad → Historial</li>
+        <li>Safari: Preferencias → Privacidad</li>
+      </ul>
+      <h3>Actualizaciones</h3>
+      <p>Podemos actualizar esta política cuando sea necesario. Te recomendamos revisarla periódicamente.</p>
+    `
+  },
+  aviso: {
+    title: 'Aviso Legal',
+    content: `
+      <span class="legal-eyebrow">Bar El Punt · Esparreguera</span>
+      <h2>Aviso Legal</h2>
+      <h3>Titular del sitio web</h3>
+      <p><strong>Bar El Punt</strong><br>Carrer Font del Vidal, 24 · 08292 Esparreguera, Barcelona<br>Teléfono: +34 937 77 19 59</p>
+      <h3>Objeto</h3>
+      <p>El presente aviso legal regula el acceso y uso del sitio web de Bar El Punt, con la finalidad de informar a los usuarios sobre los productos y servicios del establecimiento y facilitar la realización de reservas.</p>
+      <h3>Condiciones de uso</h3>
+      <p>El acceso a este sitio web es libre y gratuito. El usuario se compromete a hacer un uso adecuado de los contenidos y servicios, de conformidad con la ley, las buenas costumbres y el orden público.</p>
+      <h3>Propiedad intelectual</h3>
+      <p>Todos los contenidos del sitio web (textos, imágenes, diseño, logotipos) son propiedad de Bar El Punt o de sus legítimos titulares. Queda prohibida su reproducción total o parcial sin autorización expresa.</p>
+      <h3>Responsabilidad</h3>
+      <p>Bar El Punt no se responsabiliza de los daños o perjuicios que pudieran derivarse del uso del sitio web o de la imposibilidad de acceder al mismo por causas ajenas a su voluntad.</p>
+      <h3>Legislación aplicable</h3>
+      <p>Este aviso legal se rige por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales de Barcelona.</p>
+    `
+  }
+};
+
+function openLegal(type){
+  var modal = document.getElementById('legalModal');
+  var content = document.getElementById('legalContent');
+  content.innerHTML = legalTexts[type].content;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLegal(){
+  document.getElementById('legalModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── HAMBURGER MENU ───────────────────────────────────────────
+var burger = document.getElementById('navBurger');
+var overlay = document.getElementById('navOverlay');
+function toggleMenu(){
+  burger.classList.toggle('open');
+  overlay.classList.toggle('open');
+  document.body.style.overflow = overlay.classList.contains('open') ? 'hidden' : '';
+}
+burger.addEventListener('click', toggleMenu);
+document.querySelectorAll('.nav-link-item').forEach(function(a){
+  a.addEventListener('click', function(){
+    burger.classList.remove('open');
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+// ── RESERVA → WHATSAPP ───────────────────────────────────────
+function enviarReserva(e){
+  e.preventDefault();
+  var nombre  = document.getElementById('r-nombre').value.trim();
+  var tel     = document.getElementById('r-tel').value.trim();
+  var fecha   = document.getElementById('r-fecha').value;
+  var hora    = document.getElementById('r-hora').value;
+  var personas= document.getElementById('r-personas').value;
+  var nota    = document.getElementById('r-nota').value.trim();
+
+  // Format date nicely
+  var fechaStr = fecha;
+  if(fecha){
+    var d = new Date(fecha+'T00:00:00');
+    var dias = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    var meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    fechaStr = dias[d.getDay()]+' '+d.getDate()+' de '+meses[d.getMonth()]+' de '+d.getFullYear();
+  }
+
+  var msg = '🍔 *RESERVA — Bar El Punt*\n\n'
+    + '👤 Nombre: ' + nombre + '\n'
+    + '📞 Teléfono: ' + tel + '\n'
+    + '📅 Fecha: ' + fechaStr + '\n'
+    + '🕐 Hora: ' + hora + '\n'
+    + '👥 Personas: ' + personas + '\n'
+    + (nota ? '📝 Nota: ' + nota : '');
+
+  var url = 'https://wa.me/34666497875?text=' + encodeURIComponent(msg);
+  window.open(url, '_blank');
+
+  // Show confirmation
+  document.getElementById('reservaForm').style.display = 'none';
+  document.getElementById('reserva-ok').style.display = 'block';
+}
+var logoSrc = 'img/logo_transparent.png';
+var t = document.getElementById('topTicker');
+var unit = '';
+for(var i=0;i<14;i++){
+  unit += '<img class="top-ticker-logo" src="'+logoSrc+'" alt="El Punt"/>';
+  unit += '<span class="top-ticker-dot">·</span>';
+}
+t.innerHTML = unit + unit;
+
+// Nav — hide on scroll down, show on scroll up
+var lastScroll = 0;
+var nav = document.querySelector('nav');
+var navTicking = false;
+window.addEventListener('scroll', function(){
+  if(!navTicking){
+    requestAnimationFrame(function(){
+      var sy = window.scrollY;
+      if(sy > lastScroll && sy > 100){ nav.classList.add('hidden'); }
+      else { nav.classList.remove('hidden'); }
+      lastScroll = sy;
+      navTicking = false;
+    });
+    navTicking = true;
+  }
+},{passive:true});
+
+// ── SCROLL-DRIVEN REVEALS ──────────────────────────────────────
+var allReveal  = Array.from(document.querySelectorAll('.reveal'));
+var allGcells  = Array.from(document.querySelectorAll('.gcell'));
+var allAnimated = allReveal.concat(allGcells);
+
+function getDirection(el){
+  if(el.classList.contains('reveal-left'))  return 'left';
+  if(el.classList.contains('reveal-right')) return 'right';
+  if(el.classList.contains('reveal-up'))    return 'up';
+  if(el.classList.contains('gcell'))        return 'left';
+  return 'up';
+}
+function getDelay(el){
+  if(el.classList.contains('delay-5')) return 0.75;
+  if(el.classList.contains('delay-4')) return 0.60;
+  if(el.classList.contains('delay-3')) return 0.45;
+  if(el.classList.contains('delay-2')) return 0.30;
+  if(el.classList.contains('delay-1')) return 0.15;
+  return 0;
+}
+
+var DIST = 70;
+
+function updateReveals(){
+  var vh = window.innerHeight;
+  var docH = document.body.scrollHeight;
+  var sy = window.scrollY;
+
+  allAnimated.forEach(function(el){
+    var rect = el.getBoundingClientRect();
+    var delay = getDelay(el);
+
+    // progress: 0 when top of el is at bottom of screen, 1 when top of el is at 25% of screen
+    // Also force progress=1 if page is nearly scrolled to bottom (catches footer elements)
+    var multiplier = el.classList.contains('fast-reveal') ? 3.0 : 0.75;
+    var scrollProgress = (vh - rect.top) / (vh * multiplier);
+    var nearBottom = (sy + vh) >= (docH - 80);
+    var raw = nearBottom ? 1 : scrollProgress;
+    var progress = Math.max(0, Math.min(1, raw - delay));
+
+    var dir = getDirection(el);
+    var tx = 0, ty = 0;
+    if(dir === 'left')  tx =  DIST * (1 - progress);
+    if(dir === 'right') tx = -DIST * (1 - progress);
+    if(dir === 'up')    ty =  DIST * (1 - progress);
+
+    el.style.opacity   = progress;
+    el.style.transform = 'translate('+tx+'px,'+ty+'px)';
+    el.style.transition = 'none';
+  });
+}
+
+// Parallax on scroll
+var parallaxEls = document.querySelectorAll('.parallax-img');
+function onScroll(){
+  updateReveals();
+  parallaxEls.forEach(function(img){
+    var rect = img.closest('section,div').getBoundingClientRect();
+    var center = rect.top + rect.height/2;
+    var vCenter = window.innerHeight/2;
+    var offset = (center - vCenter) * 0.1;
+    img.style.transform = 'translateY('+offset+'px) scale(1.08)';
+    img.style.transition = 'none';
+  });
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+// Run once on load
+updateReveals();
+
+// Menu
+var menus = {
+  tapas_frias:[
+    {n:'Aceitunas Rellenas',p:'3,10 €'},
+    {n:'Boquerones en Vinagre',p:'6,45 €'},
+    {n:'Berberechos',p:'9,80 €'},
+    {n:'Gambas Saladas',p:'8,80 €'},
+    {n:'Alitas de Pollo',p:'6,65 €'},
+    {n:'Tabla de Jamón Ibérico',p:'15,80 €'},
+    {n:'Tabla de Jamón Serrano',p:'10,80 €'},
+    {n:'Tabla de Queso Manchego',p:'13,50 €'},
+    {n:'Bolsa de Patata',p:'1,40 €'},
+    {n:'Pan con Tomate',p:'2,70 €'}
+  ],
+  tapas_calientes:[
+    {n:'Croquetas de Pollo',p:'6,45 €'},
+    {n:'Patatas Bravas',p:'5,50 €'},
+    {n:'Boniato Frito',p:'5,70 €'},
+    {n:'Calamares a la Romana',p:'8,65 €'},
+    {n:'Rabas',p:'8,80 €'},
+    {n:'Pincho Moruno',p:'8,30 €'},
+    {n:'Gyoza',p:'6,45 €'},
+    {n:'Tiras de Pollo Cajun',p:'8,75 €'},
+    {n:'Tallarinas',p:'12,80 €'},
+    {n:'Sepia a la Plancha',p:'11,75 €'},
+    {n:'Morros',p:'6,35 €'},
+    {n:'Boquerones Fritos',p:'8,45 €'},
+    {n:'Patitas de Calamar',p:'9,65 €'},
+    {n:'Tempura de Langostino',p:'8,65 €'},
+    {n:'Pimiento Padrón',p:'5,45 €'},
+    {n:'Huevos Estrellados Jamón Ibérico',p:'9,10 €'},
+    {n:'Huevos Estrellados con Beicon y Queso',p:'8,95 €'},
+    {n:'Calamares Andaluza',p:'9,25 €'},
+    {n:'Crocantis de Queso Gouda',p:'8,80 €'},
+    {n:'Tortilla Bacalao',p:'9,15 €'}
+  ],
+  combinados:[
+    {n:'Ya Te Como',p:'7,50 €'},
+    {n:'Combi Infantil',p:'4,50 €'},
+    {n:'Cachopo de Ternera',p:'13,50 €'},
+    {n:'Secreto Ibérico',p:'14,50 €'},
+    {n:'Nuggets',p:'5,80 €'},
+    {n:'Combi Calamar Croqueta',p:'10,50 €'},
+    {n:'Combinado Bistec',p:'9,65 €'},
+    {n:'Combinado Chuletón',p:'14,50 €'},
+    {n:'Combinado Hamburguesa',p:'9,65 €'},
+    {n:'Combinado Lomo',p:'8,00 €'},
+    {n:'Combinado Salchichas',p:'8,35 €'},
+    {n:'Combinado Pincho',p:'9,35 €'},
+    {n:'Combinado Sepia',p:'12,80 €'},
+    {n:'Combinado Pechuga Pollo',p:'8,80 €'},
+    {n:'Combinado Pollo El Punt',p:'8,50 €'},
+    {n:'Combinado Pollo Rebozado',p:'9,50 €'}
+  ],
+  bocadillos:[
+    {n:'Pepito de Pollo',p:'6,80 €'},
+    {n:'Boc. Calamares Pimiento Verde',p:'6,65 €'},
+    {n:'Boc. Lomo Queso Bacon',p:'6,15 €'},
+    {n:'Vegetal Rebozado',p:'6,65 €'},
+    {n:'Boc. Lomo Bacon Pimiento',p:'6,35 €'},
+    {n:'Cantinflas',p:'6,65 €'},
+    {n:'Miel',p:'6,80 €'},
+    {n:'Boc. Vegetal Atún',p:'6,35 €'},
+    {n:'Americano',p:'6,80 €'},
+    {n:'Boc. Vegetal Pollo',p:'6,50 €'},
+    {n:'Boc. Serranito',p:'6,80 €'},
+    {n:'Boc. Lomo',p:'4,45 €'},
+    {n:'Boc. Bacon',p:'4,55 €'},
+    {n:'Boc. Salchicha',p:'4,75 €'},
+    {n:'Boc. Frankfurt',p:'4,15 €'},
+    {n:'Boc. Tortilla Francesa',p:'4,45 €'},
+    {n:'Boc. Tortilla La Gusto',p:'5,45 €'},
+    {n:'Bikini',p:'3,40 €'},
+    {n:'Boc. Pinchos',p:'6,50 €'},
+    {n:'Boc. Calamares con Mayonesa',p:'5,80 €'},
+    {n:'Boc. Pechuga Pollo',p:'5,25 €'},
+    {n:'Crujiente Lomo Rebozado y Pimiento Verde',p:'6,35 €'},
+    {n:'Boc. Atún con Aceituna',p:'5,15 €'},
+    {n:'Boc. Fuet',p:'4,40 €'},
+    {n:'Boc. Jamón Ibérico',p:'7,35 €'},
+    {n:'Boc. Jamón Serrano',p:'5,15 €'},
+    {n:'Boc. Queso Manchego',p:'5,45 €'},
+    {n:'Boc. Jamón Dulce',p:'4,15 €'},
+    {n:'Boc. Anchoa',p:'5,50 €'},
+    {n:'Bikini Vegetal',p:'5,35 €'}
+  ],
+  hamburguesas:[
+    {n:'Hamburguesa de Pollo',p:'6,80 €'},
+    {n:'Hamburguesa El Punt',p:'10,80 €'},
+    {n:'Hamburguesa Ternera Completa',p:'8,00 €'},
+    {n:'Hamburguesa Especial',p:'8,00 €'},
+    {n:'Hamburguesa Mixta',p:'9,10 €'},
+    {n:'Hamburguesa Sola',p:'8,00 €'},
+    {n:'Pollo Rebozado Barra',p:'6,95 €'},
+    {n:'Ham. Completa Barra',p:'8,00 €'},
+    {n:'Ham. Especial Barra',p:'8,00 €'},
+    {n:'Hamburguesa Mixta Barra',p:'9,10 €'}
+  ],
+  ensaladas:[
+    {n:'Ensalada El Punt',p:'8,70 €'},
+    {n:'Esqueixada de Bacalao',p:'9,15 €'}
+  ],
+  bebidas:[
+    {n:'Refresco Botella / Lata',p:'2,30 €'},
+    {n:'Nestea',p:'2,40 €'},
+    {n:'Aquarius',p:'2,40 €'},
+    {n:'Agua',p:'1,40 €'},
+    {n:'Agua Grande',p:'2,70 €'},
+    {n:'Red Bull',p:'2,50 €'},
+    {n:'Zumo',p:'2,40 €'},
+    {n:'Cacaolat',p:'2,60 €'},
+    {n:'Horchata',p:'2,30 €'},
+    {n:'Coca Cola / Zero',p:'2,30 €'},
+    {n:'Fanta Naranja / Limón',p:'2,30 €'},
+    {n:'Schweppes Tónica / Naranja / Limón',p:'2,40 €'},
+    {n:'7up',p:'2,30 €'},
+    {n:'Gaseosa',p:'2,20 €'},
+    {n:'Bitter Kas',p:'2,30 €'},
+    {n:'Cerveza Mediana',p:'2,20 €'},
+    {n:'Cerveza Quinto',p:'1,60 €'},
+    {n:'Barril Caña',p:'1,60 €'},
+    {n:'Barril Copa',p:'2,30 €'},
+    {n:'Barril Jarra',p:'3,60 €'},
+    {n:'Cerveza Turia',p:'2,50 €'},
+    {n:'Vol Damm',p:'2,60 €'},
+    {n:'Mediana Sin',p:'2,30 €'},
+    {n:'Cerveza Sin Gluten',p:'2,50 €'},
+    {n:'Tinto de Verano',p:'2,60 €'},
+    {n:'Vermut Casero',p:'3,20 €'},
+    {n:'Vino Rioja Copa / Botella',p:'2,40 / 9,80 €'},
+    {n:'Vino Coto Copa / Botella',p:'2,80 / 10,80 €'},
+    {n:'Vino Protos Copa / Botella',p:'4,15 / 15,50 €'},
+    {n:'Verdejo Copa / Botella',p:'2,80 / 10,80 €'},
+    {n:'Vino Blanco Barbadillo Copa / Botella',p:'2,40 / 9,35 €'},
+    {n:'Vino Blanco Dulce Copa / Botella',p:'2,80 / 10,80 €'},
+    {n:'Cava Reserva Copa / Botella',p:'4,15 / 15,50 €'},
+    {n:'Jarra Sangría Vino',p:'13,80 €'},
+    {n:'Jarra Sangría Cava',p:'15,80 €'}
+  ],
+  cafes:[
+    {n:'Tostada',p:'2,50 €'},
+    {n:'Café',p:'1,30 €'},
+    {n:'Cortado',p:'1,50 €'},
+    {n:'Café con Leche',p:'1,70 €'},
+    {n:'Bombón',p:'1,60 €'},
+    {n:'Capuchino',p:'2,50 €'},
+    {n:'Café Americano',p:'1,40 €'},
+    {n:'Café con Hielo',p:'1,50 €'},
+    {n:'Cortado con Hielo',p:'1,60 €'},
+    {n:'Café Leche con Hielo',p:'1,80 €'},
+    {n:'Carajillo Coñac',p:'1,90 €'},
+    {n:'Carajillo Whisky',p:'2,30 €'},
+    {n:'Trifásico Coñac',p:'1,90 €'},
+    {n:'Trifásico Whisky',p:'2,30 €'},
+    {n:'Colacao',p:'1,60 €'},
+    {n:'Vaso Leche',p:'1,40 €'},
+    {n:'Té',p:'1,70 €'},
+    {n:'Infusiones (Tila, Manzanilla, Poleo Menta, Rooibos, Chai, Manzana Canela...)',p:'1,70 €'},
+    {n:'Croissant',p:'1,10 €'},
+    {n:'Galleta',p:'1,00 €'},
+    {n:'Pasta',p:'1,20 €'}
+  ],
+  postres:[
+    {n:'Postre Torrija',p:'4,80 €'},
+    {n:'Postre Frambuesa',p:'4,80 €'},
+    {n:'Postre Flan Biscuit',p:'4,80 €'},
+    {n:'Postre Trufito Limón',p:'4,80 €'},
+    {n:'Postre Mini Tarta',p:'4,80 €'},
+    {n:'Postre Cookie',p:'4,80 €'},
+    {n:'Helado',p:'desde 1,50 €'}
+  ],
+  licores:[
+    {n:'Orujo Chupito / Copa',p:'2,00 / 3,70 €'},
+    {n:'Orujo Crema Hielo',p:'4,50 €'},
+    {n:'Whisky Peach',p:'3,30 €'},
+    {n:'Tía María Chupito / Tubo',p:'2,50 / 4,20 €'},
+    {n:'Licor Fruta',p:'3,30 €'},
+    {n:'Licor de Menta',p:'3,30 €'},
+    {n:'Licor 43',p:'4,20 €'},
+    {n:'Torres 10 Chupito / Copa',p:'1,90 / 3,50 €'},
+    {n:'Torres 5 Chupito / Copa',p:'1,90 / 3,30 €'},
+    {n:'Coñac Copa / Hielo',p:'1,90 / 3,70 €'},
+    {n:'Ratafia Chupito / Hielo',p:'2,00 / 4,20 €'},
+    {n:'Baileys con Hielo',p:'4,50 €'},
+    {n:'Gin Larios',p:'5,60 €'},
+    {n:'Gin Tanqueray',p:'5,80 €'},
+    {n:'Gin Tann\'s',p:'5,40 €'},
+    {n:'Gin Miller\'s',p:'6,00 €'},
+    {n:'Gin Plymouth',p:'7,90 €'},
+    {n:'Gin Bulldog',p:'6,20 €'},
+    {n:'Gin Master',p:'5,50 €'},
+    {n:'Jagermeister Chupito / Hielo',p:'2,00 / 4,20 €'},
+    {n:'Tequila Chupito / Tubo',p:'2,00 / 3,30 €'},
+    {n:'Limoncello',p:'3,70 €'},
+    {n:'Ponche Chupito / Copa',p:'2,10 / 4,20 €'},
+    {n:'Moscatel',p:'1,20 €'},
+    {n:'Pacharán Zoco',p:'3,70 €'},
+    {n:'Cubata Brugal',p:'5,80 €'},
+    {n:'Cubata Havana 7',p:'6,20 €'},
+    {n:'Cubata Barceló',p:'5,80 €'},
+    {n:'Cubata Bacardí',p:'5,70 €'},
+    {n:'Cubata Bombay',p:'6,40 €'},
+    {n:'Cubata Beefeater',p:'5,80 €'},
+    {n:'Cubata Jack Daniel\'s',p:'7,20 €'},
+    {n:'Cubata Chivas',p:'7,80 €'},
+    {n:'Cubata JB',p:'5,90 €'},
+    {n:'Cubata Ballantines',p:'5,80 €'},
+    {n:'Cubata Absolut Vodka',p:'5,80 €'},
+    {n:'Cubata Capitán Morgan',p:'5,90 €'},
+    {n:'Cubata Puerto Indias',p:'6,30 €'},
+    {n:'Whisky con Hielo',p:'4,50 €'},
+    {n:'JB con Hielo / Chupito',p:'4,50 / 2,00 €'},
+    {n:'Havana 7 Chupito / Hielo',p:'2,55 / 5,20 €'},
+    {n:'Chivas Chupito / Hielo',p:'3,00 / 6,80 €'},
+    {n:'Cardhu Chupito / Hielo',p:'3,00 / 6,20 €'},
+    {n:'Jack Daniel\'s Chupito / Hielo',p:'3,00 / 6,00 €'}
+  ],
+  menus:[
+    {n:'Desayuno Bocata',p:'4,80 €'},
+    {n:'Desayuno Mini',p:'3,50 €'},
+    {n:'Desayuno Tostadas',p:'3,80 €'}
+  ]
+};
+
+function renderMenu(cat){
+  var list=document.getElementById('menuList');
+  list.style.opacity='0';
+  setTimeout(function(){
+    list.innerHTML=menus[cat].map(function(item,i){
+      var num = (i+1)<10 ? '0'+(i+1) : ''+(i+1);
+      return '<div class="mitem"><span class="mitem-num">'+num+'</span><div class="mitem-info"><div class="mitem-name">'+item.n+'</div></div><span class="mitem-price">'+item.p+'</span></div>';
+    }).join('');
+    list.style.transition='opacity .3s';
+    list.style.opacity='1';
+  },200);
+}
+function setTab(btn,cat){
+  document.querySelectorAll('.mtab').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  renderMenu(cat);
+}
+renderMenu('tapas_frias');
+
+// Popup
+function openPopup(){document.getElementById('popup').classList.add('open');document.body.style.overflow='hidden';}
+function closePopup(){document.getElementById('popup').classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePopup();});
+</script>
+</body>
+</html>
